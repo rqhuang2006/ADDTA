@@ -1,0 +1,81 @@
+:root {
+  --color-bg-primary: #f6f8fb;
+  --color-bg-secondary: #eef2f7;
+  --color-bg-hover: rgba(0, 0, 0, 0.04);
+
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #94a3b8;
+
+  --color-border-default: #e5e7eb;
+  --color-border-subtle: #eef1f5;
+
+  --color-accent: #007aff;
+  --color-success: #34c759;
+  --color-warning: #ff9500;
+  --color-error: #ff3b30;
+
+  --page-padding: 16px 18px 22px;
+  --page-max-width: 1380px;
+
+  --card-radius: 14px;
+  --card-padding: 12px;
+
+  --shadow-card: 0 6px 14px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 10px 20px rgba(0, 0, 0, 0.06);
+  --shadow-sm: 0 3px 6px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 6px 12px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Segoe UI', sans-serif;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+.page-container {
+  position: relative;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: var(--page-padding);
+}
+
+.page-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,122,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,122,255,0.035) 1px, transparent 1px);
+  background-size: 34px 34px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.page-content-layer {
+  position: relative;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--card-radius);
+  border: 1px solid var(--color-border-default);
+  padding: var(--card-padding);
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card-hover);
+}

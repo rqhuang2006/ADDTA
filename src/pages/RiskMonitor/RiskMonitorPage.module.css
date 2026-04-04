@@ -1,0 +1,389 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.kicker {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 122, 255, 0.08);
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--color-text-primary);
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.liveTag {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(52, 199, 89, 0.12);
+  color: var(--color-success);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.refreshBtn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-default);
+  background: #fff;
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.levelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.levelCard {
+  background: #fff;
+  border: 1px solid var(--color-border-default);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.levelTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.levelDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.levelTitle {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.levelDesc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin-bottom: 10px;
+}
+
+.levelThreshold {
+  display: inline-flex;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-tertiary);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.green {
+  color: var(--color-success);
+}
+
+.yellow {
+  color: var(--color-warning);
+}
+
+.red {
+  color: var(--color-error);
+}
+
+.blue {
+  color: var(--color-accent);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.statCard {
+  background: #fff;
+  border: 1px solid var(--color-border-default);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.statLabel {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  margin-bottom: 8px;
+}
+
+.statValue {
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.greenText {
+  color: var(--color-success);
+}
+
+.yellowText {
+  color: var(--color-warning);
+}
+
+.redText {
+  color: var(--color-error);
+}
+
+.blueText {
+  color: var(--color-accent);
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: 1.1fr 0.95fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.leftCol,
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--color-border-default);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.panelTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.panelHint {
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  font-weight: 700;
+}
+
+.attackList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.attackRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.attackMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.attackLabel {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.attackCount {
+  color: var(--color-text-secondary);
+  font-weight: 700;
+}
+
+.attackBar {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-bg-secondary);
+  overflow: hidden;
+}
+
+.attackBarFill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.attackBarFill.red {
+  background: linear-gradient(90deg, #ff7b72, #ff3b30);
+}
+
+.attackBarFill.yellow {
+  background: linear-gradient(90deg, #ffd166, #ff9500);
+}
+
+.trendWrap {
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f8fbff, #ffffff);
+  border: 1px solid var(--color-border-subtle);
+  padding: 10px;
+}
+
+.trendSvg {
+  width: 100%;
+  display: block;
+}
+
+.keywordList,
+.eventList {
+  display: flex;
+  flex-direction: column;
+}
+
+.keywordRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.keywordRow + .keywordRow {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.keywordLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.keywordBadge {
+  display: inline-flex;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: var(--color-bg-secondary);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.keywordWord {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.keywordCount {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  font-weight: 700;
+}
+
+.eventRow {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 9px 0;
+}
+
+.eventRow + .eventRow {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.eventDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  margin-top: 6px;
+}
+
+.eventText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.eventTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.eventDetail {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.eventTime {
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 1200px) {
+  .levelGrid,
+  .statsGrid,
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+}

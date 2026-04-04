@@ -1,0 +1,550 @@
+.dashboardPage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.kicker {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 122, 255, 0.08);
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--color-text-primary);
+}
+
+.pageSubtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.onlineTag {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(52, 199, 89, 0.12);
+  color: var(--color-success);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.refreshBtn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-default);
+  background: #fff;
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.refreshBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.sectionHeadRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sectionHint {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  font-weight: 600;
+}
+
+/* 核心系统组件 */
+.statusGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.statusCard {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-card);
+  padding: 14px;
+  transition: all 0.2s ease;
+}
+
+.statusCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.statusTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.statusTitle {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.statusBadge {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-success);
+  background: rgba(52, 199, 89, 0.10);
+  padding: 5px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.statusValue {
+  font-size: 22px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-text-primary);
+}
+
+.statusMeta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.metaTag {
+  display: inline-flex;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* 工作台主区 */
+.workbenchGrid {
+  display: grid;
+  grid-template-columns: 1.24fr 0.86fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.workbenchMain,
+.workbenchSide {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 风险中枢 */
+.riskCenterCard {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border-radius: 18px;
+  border: 1px solid rgba(0, 122, 255, 0.10);
+  box-shadow: 0 10px 22px rgba(0, 122, 255, 0.06);
+  padding: 14px;
+}
+
+.riskCenterCard::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 999px;
+  background: rgba(0, 122, 255, 0.08);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.riskCenterHeader {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.riskCenterKicker {
+  display: inline-flex;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(0, 122, 255, 0.10);
+  color: var(--color-accent);
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.riskCenterTitle {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+}
+
+.riskCenterDesc {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.riskCenterStatus {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(52, 199, 89, 0.10);
+  color: var(--color-success);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.riskCenterBody {
+  display: grid;
+  grid-template-columns: 0.88fr 1fr;
+  gap: 10px;
+}
+
+.riskCenterLeft,
+.riskCenterRight {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.riskRadarWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+.riskRadar {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+
+.riskHeroStat {
+  margin-bottom: 10px;
+}
+
+.riskHeroLabel {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.riskHeroRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.riskHeroValue {
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-error);
+}
+
+.riskHeroBadge {
+  display: inline-flex;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: rgba(255, 59, 48, 0.10);
+  color: var(--color-error);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.riskMiniGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.riskMiniCard {
+  background: #fff;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.riskMiniLabel {
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  margin-bottom: 5px;
+}
+
+.riskMiniValue {
+  font-size: 16px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+/* 右侧面板 */
+.sidePanelCard {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-card);
+  padding: 12px;
+}
+
+.sidePanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sidePanelTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.sidePanelExtra {
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  font-weight: 700;
+}
+
+.activityCardCompact {
+  display: flex;
+  flex-direction: column;
+}
+
+.activityItem {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+}
+
+.activityItem + .activityItem {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.activityDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.success {
+  background: var(--color-success);
+  box-shadow: 0 0 8px rgba(52, 199, 89, 0.35);
+}
+
+.warning {
+  background: var(--color-warning);
+  box-shadow: 0 0 8px rgba(255, 149, 0, 0.35);
+}
+
+.info {
+  background: var(--color-accent);
+  box-shadow: 0 0 8px rgba(0, 122, 255, 0.28);
+}
+
+.activityText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.activityTitle {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.activityTime {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.trendWrap {
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f8fbff, #ffffff);
+  border: 1px solid var(--color-border-subtle);
+  padding: 10px;
+}
+
+.smallTrendSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.responseList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.responseItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--color-bg-secondary);
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.responseItem strong {
+  font-size: 15px;
+  color: var(--color-text-primary);
+}
+
+/* 指标 */
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metricCard {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid var(--color-border-default);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s ease;
+}
+
+.metricCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.metricLabel {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+
+.metricRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.metricValue {
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: -0.04em;
+}
+
+.metricChange {
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.positive {
+  color: var(--color-success);
+}
+
+.negative {
+  color: var(--color-error);
+}
+
+@media (max-width: 1200px) {
+  .statusGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .workbenchGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .pageTitle {
+    font-size: 26px;
+  }
+
+  .metricGrid,
+  .riskMiniGrid,
+  .riskCenterBody {
+    grid-template-columns: 1fr;
+  }
+
+  .statusValue,
+  .metricValue {
+    font-size: 22px;
+  }
+}

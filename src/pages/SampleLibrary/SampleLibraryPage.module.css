@@ -1,0 +1,81 @@
+.page { display:flex; flex-direction:column; gap:14px; }
+.header { display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap; }
+.kicker { display:inline-flex; padding:4px 10px; border-radius:999px; background:rgba(0,122,255,.08); color:var(--color-accent); font-size:11px; font-weight:700; margin-bottom:8px; }
+.title { margin:0; font-size:30px; line-height:1.05; }
+.subtitle { margin:6px 0 0; font-size:13px; color:var(--color-text-secondary); }
+.primaryButton { padding:8px 12px; border-radius:10px; border:none; background:var(--color-accent); color:#fff; font-size:12px; font-weight:700; cursor:pointer; }
+
+.toolbar {
+  display:grid;
+  grid-template-columns: 1fr 160px;
+  gap:10px;
+  background:#fff;
+  border:1px solid var(--color-border-default);
+  border-radius:16px;
+  padding:12px;
+  box-shadow:var(--shadow-card);
+}
+
+.searchInput,.select {
+  height:36px;
+  border-radius:10px;
+  border:1px solid var(--color-border-default);
+  padding:0 12px;
+  font-size:12px;
+}
+
+.listCard {
+  background:#fff;
+  border:1px solid var(--color-border-default);
+  border-radius:16px;
+  box-shadow:var(--shadow-card);
+  overflow:hidden;
+}
+
+.item {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px;
+  align-items:flex-start;
+}
+
+.item + .item { border-top:1px solid var(--color-border-subtle); }
+
+.itemLeft { display:flex; gap:12px; min-width:0; }
+.itemIcon {
+  width:38px; height:38px; border-radius:12px; background:#eef4ff;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.itemText { min-width:0; }
+.itemTitle { font-size:16px; font-weight:800; color:var(--color-text-primary); }
+.itemDesc { margin-top:8px; font-size:12px; line-height:1.6; color:var(--color-text-secondary); }
+.itemMeta { margin-top:8px; font-size:11px; color:var(--color-text-tertiary); }
+
+.itemRight {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+
+.typeTag {
+  display:inline-flex;
+  padding:5px 8px;
+  border-radius:999px;
+  background:#eef4ff;
+  color:var(--color-accent);
+  font-size:10px;
+  font-weight:700;
+}
+
+.iconBtn {
+  width:30px; height:30px; border-radius:10px; border:1px solid var(--color-border-default);
+  background:#fff; cursor:pointer;
+}
+
+@media (max-width: 900px) {
+  .toolbar { grid-template-columns:1fr; }
+  .item { flex-direction:column; }
+  .itemRight { justify-content:flex-start; }
+}
