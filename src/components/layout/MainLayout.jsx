@@ -1,258 +1,150 @@
 import { Outlet, NavLink, useLocation } from 'react-router-dom';
-import { Suspense } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import styles from './MainLayout.module.css';
 
 const navGroups = [
   {
-    title: '监测',
+    title: '监测中心',
     items: [
-      { path: '/dashboard', label: '总览' },
-      { path: '/risk-monitor', label: '风险' },
-      { path: '/logs', label: '日志' },
-      { path: '/agents', label: 'Agent' },
-      { path: '/demo', label: '闭环' },
+      { path: '/dashboard', label: '总览仪表盘' },
+      { path: '/risk-monitor', label: '风险监测' },
+      { path: '/logs', label: '日志审计' },
+      { path: '/agents', label: 'Agent 状态' },
+      { path: '/demo', label: '闭环演示' },
     ],
   },
   {
-    title: '策略',
+    title: '策略工作台',
     items: [
-      { path: '/trust', label: '信任' },
-      { path: '/samples', label: '样本' },
-      { path: '/keywords', label: '关键词' },
+      { path: '/trust', label: '信任管理' },
+      { path: '/samples', label: '样本库' },
+      { path: '/keywords', label: '关键词策略' },
     ],
   },
   {
-    title: '系统',
-    items: [{ path: '/settings', label: '设置' }],
+    title: '系统管理',
+    items: [{ path: '/settings', label: '系统设置' }],
   },
 ];
 
-function SidebarLink({ item, pathname }) {
-  const isActive = pathname === item.path;
-
+function SidebarLink({ item, onClick }) {
   return (
     <NavLink
       to={item.path}
-      style={{
-        position: 'relative',
-        display: 'flex',
-        alignItems: 'center',
-        minHeight: '42px',
-        padding: '10px 14px',
-        borderRadius: '14px',
-        fontSize: '15px',
-        fontWeight: isActive ? 700 : 600,
-        color: isActive ? 'var(--color-accent)' : 'var(--color-text-secondary)',
-        background: isActive ? 'rgba(0,122,255,0.09)' : 'transparent',
-        textDecoration: 'none',
-        transition: 'all 0.2s ease',
-        letterSpacing: '-0.01em',
-      }}
-      onMouseEnter={(e) => {
-        if (!isActive) {
-          e.currentTarget.style.background = 'var(--color-bg-hover)';
-          e.currentTarget.style.color = 'var(--color-text-primary)';
-        }
-      }}
-      onMouseLeave={(e) => {
-        if (!isActive) {
-          e.currentTarget.style.background = 'transparent';
-          e.currentTarget.style.color = 'var(--color-text-secondary)';
-        }
-      }}
+      onClick={onClick}
+      className={({ isActive }) => `${styles.sidebarLink} ${isActive ? styles.sidebarLinkActive : ''}`}
     >
-      {isActive && (
-        <span
-          style={{
-            position: 'absolute',
-            left: 0,
-            top: 8,
-            bottom: 8,
-            width: 4,
-            borderRadius: 999,
-            background: 'var(--color-accent)',
-            boxShadow: '0 0 10px rgba(0,122,255,0.24)',
-          }}
-        />
-      )}
-      {item.label}
+      <span className={styles.sidebarLinkGlow} />
+      <span className={styles.sidebarLinkLabel}>{item.label}</span>
     </NavLink>
+  );
+}
+
+function SidebarContent({ pathname, onNavigate }) {
+  const currentItem =
+    navGroups.flatMap((group) => group.items).find((item) => pathname.startsWith(item.path)) ??
+    navGroups[0].items[0];
+
+  return (
+    <>
+      <div className={styles.brandBlock}>
+        <div className={styles.brandMark}>
+          <span className={styles.brandMarkGrid} />
+          <span className={styles.brandMarkBeam} />
+          <span className={styles.brandMarkGlyph}>
+            <span className={styles.brandMarkGlyphBar} />
+            <span className={styles.brandMarkGlyphStem} />
+          </span>
+        </div>
+        <div>
+          <div className={styles.brandTitle}>ADDTA</div>
+          <div className={styles.brandSubtitle}>Adaptive Defense Digital Trust Architecture</div>
+        </div>
+      </div>
+
+      <div className={styles.currentRouteCard}>
+        <div className={styles.currentRouteLabel}>当前模块</div>
+        <div className={styles.currentRouteValue}>{currentItem.label}</div>
+        <div className={styles.currentRouteHint}>监测、策略与响应在同一个控制台内联动切换。</div>
+      </div>
+
+      <div className={styles.navGroupList}>
+        {navGroups.map((group) => (
+          <section key={group.title} className={styles.navGroup}>
+            <div className={styles.navGroupTitle}>{group.title}</div>
+            <div className={styles.navItems}>
+              {group.items.map((item) => (
+                <SidebarLink key={item.path} item={item} onClick={onNavigate} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <div className={styles.sidebarFooter}>
+        <div className={styles.statusRow}>
+          <span className={styles.statusDot} />
+          <span>系统在线</span>
+        </div>
+        <div className={styles.sidebarFooterText}>同步状态正常，控制台正在接收实时防护事件。</div>
+      </div>
+    </>
   );
 }
 
 export default function MainLayout() {
   const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  const currentItem =
+    navGroups.flatMap((group) => group.items).find((item) => location.pathname.startsWith(item.path)) ??
+    navGroups[0].items[0];
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        minHeight: '100vh',
-        background:
-          'radial-gradient(circle at 15% 10%, rgba(0,122,255,0.06), transparent 30%), linear-gradient(180deg, var(--color-bg-primary), var(--color-bg-secondary))',
-      }}
-    >
-      <aside
-        style={{
-          width: '264px',
-          borderRight: '1px solid var(--color-border-default)',
-          background: 'rgba(255,255,255,0.95)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          display: 'flex',
-          flexDirection: 'column',
-          boxShadow: 'inset -1px 0 0 rgba(255,255,255,0.4)',
-        }}
-      >
-        <div
-          style={{
-            padding: '18px 18px 16px',
-            borderBottom: '1px solid var(--color-border-subtle)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div
-              style={{
-                width: '42px',
-                height: '42px',
-                borderRadius: '14px',
-                background: 'linear-gradient(135deg, var(--color-accent), #5ac8fa)',
-                boxShadow: '0 10px 22px rgba(0,122,255,0.20)',
-                flexShrink: 0,
-              }}
-            />
-            <div>
-              <div
-                style={{
-                  fontWeight: 800,
-                  fontSize: '17px',
-                  color: 'var(--color-text-primary)',
-                  letterSpacing: '-0.03em',
-                  lineHeight: 1.1,
-                }}
-              >
-                ADDTA
-              </div>
-              <div
-                style={{
-                  fontSize: '12px',
-                  color: 'var(--color-text-tertiary)',
-                  marginTop: 4,
-                  lineHeight: 1.3,
-                }}
-              >
-                Adaptive Defense Console
-              </div>
-            </div>
-          </div>
-        </div>
+    <div className={styles.shell}>
+      <div className={`${styles.backdrop} ${menuOpen ? styles.backdropVisible : ''}`} onClick={() => setMenuOpen(false)} />
 
-        <div
-          style={{
-            flex: 1,
-            padding: '14px 12px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '14px',
-            overflowY: 'auto',
-          }}
-        >
-          {navGroups.map((group) => (
-            <div
-              key={group.title}
-              style={{
-                background: 'rgba(255,255,255,0.74)',
-                border: '1px solid var(--color-border-subtle)',
-                borderRadius: '16px',
-                padding: '12px 10px 10px',
-                boxShadow: '0 4px 10px rgba(15,23,42,0.02)',
-              }}
-            >
-              <div
-                style={{
-                  fontSize: '12px',
-                  color: 'var(--color-text-tertiary)',
-                  fontWeight: 800,
-                  marginBottom: '8px',
-                  padding: '0 8px',
-                  letterSpacing: '0.04em',
-                }}
-              >
-                {group.title}
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                {group.items.map((item) => (
-                  <SidebarLink
-                    key={item.path}
-                    item={item}
-                    pathname={location.pathname}
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div
-          style={{
-            padding: '14px',
-            borderTop: '1px solid var(--color-border-subtle)',
-          }}
-        >
-          <div
-            style={{
-              borderRadius: '16px',
-              padding: '14px',
-              background: '#fff',
-              border: '1px solid var(--color-border-subtle)',
-              boxShadow: 'var(--shadow-sm)',
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '9px',
-                marginBottom: '7px',
-              }}
-            >
-              <div
-                style={{
-                  width: '9px',
-                  height: '9px',
-                  borderRadius: 999,
-                  background: 'var(--color-success)',
-                  boxShadow: '0 0 10px rgba(52,199,89,0.35)',
-                }}
-              />
-              <span
-                style={{
-                  fontSize: '13px',
-                  fontWeight: 800,
-                  color: 'var(--color-text-primary)',
-                }}
-              >
-                系统在线
-              </span>
-            </div>
-            <div
-              style={{
-                fontSize: '11px',
-                color: 'var(--color-text-tertiary)',
-                lineHeight: 1.5,
-              }}
-            >
-              Last sync · 实时监控中
-            </div>
-          </div>
-        </div>
+      <aside className={styles.sidebar}>
+        <SidebarContent pathname={location.pathname} onNavigate={() => setMenuOpen(false)} />
       </aside>
 
-      <main style={{ flex: 1, overflow: 'auto' }}>
+      <aside className={`${styles.mobileSidebar} ${menuOpen ? styles.mobileSidebarOpen : ''}`}>
+        <SidebarContent pathname={location.pathname} onNavigate={() => setMenuOpen(false)} />
+      </aside>
+
+      <main className={styles.main}>
+        <header className={styles.topbar}>
+          <button
+            type="button"
+            className={styles.menuButton}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label="打开导航菜单"
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+
+          <div className={styles.topbarCopy}>
+            <div className={styles.topbarEyebrow}>Security Console</div>
+            <div className={styles.topbarTitle}>{currentItem.label}</div>
+            <div className={styles.topbarSubtitle}>风险监测、信任策略与处置响应的一体化工作台</div>
+          </div>
+
+          <div className={styles.topbarMeta}>
+            <div className={styles.metaBadge}>实时联动</div>
+            <div className={styles.metaBadgeMuted}>SSE 已连接</div>
+          </div>
+        </header>
+
         <div className="page-container">
           <div className="page-grid-bg" />
           <div className="page-content-layer">
-            <Suspense fallback={<div>加载中...</div>}>
+            <Suspense fallback={<div className={styles.loadingState}>页面加载中...</div>}>
               <Outlet />
             </Suspense>
           </div>

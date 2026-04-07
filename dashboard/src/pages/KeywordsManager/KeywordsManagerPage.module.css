@@ -1,0 +1,330 @@
+.KeywordsManagerPage {
+  padding: var(--spacing-lg);
+}
+
+.KeywordsManagerPage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-xl);
+}
+
+.KeywordsManagerPage-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.KeywordsManagerPage-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+/* 操作栏 */
+.KeywordsManagerPage-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.KeywordsManagerPage-button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.KeywordsManagerPage-button.primary {
+  background: var(--color-accent);
+  color: white;
+}
+
+.KeywordsManagerPage-button.primary:hover {
+  background: var(--color-accent-hover);
+}
+
+/* 标签切换 */
+.KeywordsManagerPage-tabs {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+  background: var(--color-bg-tertiary);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  width: fit-content;
+}
+
+.KeywordsManagerPage-tab {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.KeywordsManagerPage-tab.active {
+  background: white;
+  color: var(--color-text-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.KeywordsManagerPage-tab[data-level="high"].active {
+  background: var(--color-error);
+  color: white;
+}
+
+.KeywordsManagerPage-tab[data-level="medium"].active {
+  background: var(--color-warning);
+  color: white;
+}
+
+/* 关键词列表 */
+.KeywordsManagerPage-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.KeywordsManagerPage-item {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-card);
+}
+
+.KeywordsManagerPage-item:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.KeywordsManagerPage-itemLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.KeywordsManagerPage-itemBadge {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.KeywordsManagerPage-itemBadge.high {
+  background: var(--color-error);
+  color: white;
+}
+
+.KeywordsManagerPage-itemBadge.medium {
+  background: var(--color-warning);
+  color: white;
+}
+
+.KeywordsManagerPage-itemBadge.low {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+}
+
+.KeywordsManagerPage-itemWord {
+  color: var(--color-text-primary);
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.KeywordsManagerPage-itemStats {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.KeywordsManagerPage-itemTriggers {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.KeywordsManagerPage-itemLastTriggered {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+
+.KeywordsManagerPage-itemActions {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.KeywordsManagerPage-iconButton {
+  padding: var(--spacing-xs);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--color-text-tertiary);
+  transition: all var(--transition-fast);
+}
+
+.KeywordsManagerPage-iconButton:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-secondary);
+}
+
+.KeywordsManagerPage-iconButton-danger:hover {
+  background: var(--color-error-subtle);
+  color: var(--color-error);
+}
+
+/* 统计卡片 */
+.KeywordsManagerPage-stats {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.KeywordsManagerPage-statCard {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  flex: 1;
+  box-shadow: var(--shadow-card);
+}
+
+.KeywordsManagerPage-statLabel {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  margin-bottom: var(--spacing-xs);
+}
+
+.KeywordsManagerPage-statValue {
+  color: var(--color-text-primary);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.KeywordsManagerPage-statValue.red {
+  color: var(--color-error);
+}
+
+.KeywordsManagerPage-statValue.yellow {
+  color: var(--color-warning);
+}
+
+/* 添加模态框 */
+.KeywordsManagerPage-modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.KeywordsManagerPage-modalContent {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 448px;
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-xl);
+}
+
+.KeywordsManagerPage-modalHeader {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.KeywordsManagerPage-modalTitle {
+  color: var(--color-text-primary);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.KeywordsManagerPage-modalBody {
+  padding: var(--spacing-lg);
+}
+
+.KeywordsManagerPage-formGroup {
+  margin-bottom: var(--spacing-md);
+}
+
+.KeywordsManagerPage-formLabel {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  margin-bottom: var(--spacing-xs);
+}
+
+.KeywordsManagerPage-formInput,
+.KeywordsManagerPage-formSelect {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.KeywordsManagerPage-formInput:focus,
+.KeywordsManagerPage-formSelect:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-subtle);
+}
+
+.KeywordsManagerPage-modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+/* 搜索框 */
+.KeywordsManagerPage-search {
+  margin-bottom: var(--spacing-md);
+  position: relative;
+}
+
+.KeywordsManagerPage-searchInput {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  padding-left: 40px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.KeywordsManagerPage-searchInput:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-subtle);
+}
+
+.KeywordsManagerPage-searchIcon {
+  position: absolute;
+  left: var(--spacing-sm);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-tertiary);
+}

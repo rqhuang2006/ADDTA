@@ -1,0 +1,285 @@
+.RiskMonitorPage {
+  padding: var(--spacing-lg);
+}
+
+.RiskMonitorPage-header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.RiskMonitorPage-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.RiskMonitorPage-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+/* 风险等级说明卡片 */
+.RiskMonitorPage-levelsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.RiskMonitorPage-levelCard {
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.RiskMonitorPage-levelCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.1) 100%);
+}
+
+.RiskMonitorPage-levelCard.green {
+  background: linear-gradient(135deg, rgba(48, 209, 88, 0.15) 0%, rgba(48, 209, 88, 0.05) 100%);
+  border: 1px solid rgba(48, 209, 88, 0.3);
+}
+
+.RiskMonitorPage-levelCard.yellow {
+  background: linear-gradient(135deg, rgba(255, 159, 10, 0.15) 0%, rgba(255, 159, 10, 0.05) 100%);
+  border: 1px solid rgba(255, 159, 10, 0.3);
+}
+
+.RiskMonitorPage-levelCard.red {
+  background: linear-gradient(135deg, rgba(255, 69, 58, 0.15) 0%, rgba(255, 69, 58, 0.05) 100%);
+  border: 1px solid rgba(255, 69, 58, 0.3);
+}
+
+.RiskMonitorPage-levelHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  position: relative;
+}
+
+.RiskMonitorPage-levelIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.RiskMonitorPage-levelIcon.green {
+  background: rgba(48, 209, 88, 0.2);
+  color: var(--color-green);
+}
+
+.RiskMonitorPage-levelIcon.yellow {
+  background: rgba(255, 159, 10, 0.2);
+  color: var(--color-warning);
+}
+
+.RiskMonitorPage-levelIcon.red {
+  background: rgba(255, 69, 58, 0.2);
+  color: var(--color-red);
+}
+
+.RiskMonitorPage-levelTitle {
+  font-size: 20px;
+  font-weight: 600;
+  position: relative;
+}
+
+.RiskMonitorPage-levelTitle.green {
+  color: var(--color-green);
+}
+
+.RiskMonitorPage-levelTitle.yellow {
+  color: var(--color-warning);
+}
+
+.RiskMonitorPage-levelTitle.red {
+  color: var(--color-red);
+}
+
+.RiskMonitorPage-levelDescription {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: var(--spacing-md);
+  position: relative;
+}
+
+.RiskMonitorPage-levelThreshold {
+  display: inline-block;
+  padding: 4px var(--spacing-sm);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  position: relative;
+}
+
+/* 统计卡片 */
+.RiskMonitorPage-statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.RiskMonitorPage-statCard {
+  background: var(--color-bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+}
+
+.RiskMonitorPage-statLabel {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  margin-bottom: var(--spacing-xs);
+}
+
+.RiskMonitorPage-statValue {
+  color: var(--color-text-primary);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.RiskMonitorPage-statValue.green {
+  color: var(--color-green);
+}
+
+.RiskMonitorPage-statValue.yellow {
+  color: var(--color-warning);
+}
+
+.RiskMonitorPage-statValue.red {
+  color: var(--color-red);
+}
+
+/* 攻击类型分布 */
+.RiskMonitorPage-section {
+  background: var(--color-bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.RiskMonitorPage-sectionTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.RiskMonitorPage-attackTypes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.RiskMonitorPage-attackType {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+}
+
+.RiskMonitorPage-attackTypeBar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.RiskMonitorPage-attackTypeBarFill {
+  height: 100%;
+  border-radius: var(--radius-sm);
+  transition: width var(--transition-slow);
+}
+
+.RiskMonitorPage-attackTypeBarFill.red {
+  background: var(--color-red);
+}
+
+.RiskMonitorPage-attackTypeBarFill.yellow {
+  background: var(--color-warning);
+}
+
+.RiskMonitorPage-attackTypeBarFill.green {
+  background: var(--color-green);
+}
+
+.RiskMonitorPage-attackTypeLabel {
+  width: 120px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.RiskMonitorPage-attackTypeCount {
+  width: 60px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+/* 关键词触发统计 */
+.RiskMonitorPage-keywordsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.RiskMonitorPage-keywordItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+}
+
+.RiskMonitorPage-keywordText {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.RiskMonitorPage-keywordBadge {
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.RiskMonitorPage-keywordBadge.high {
+  background: rgba(255, 69, 58, 0.2);
+  color: var(--color-red);
+}
+
+.RiskMonitorPage-keywordBadge.medium {
+  background: rgba(255, 159, 10, 0.2);
+  color: var(--color-warning);
+}
+
+.RiskMonitorPage-keywordWord {
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.RiskMonitorPage-keywordCount {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}

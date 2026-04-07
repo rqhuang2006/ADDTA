@@ -1,0 +1,252 @@
+.AgentsStatusPage {
+  padding: var(--spacing-lg);
+}
+
+.AgentsStatusPage-header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.AgentsStatusPage-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.AgentsStatusPage-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+/* Agent 卡片 */
+.AgentsStatusPage-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.AgentsStatusPage-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-card);
+  transition: all var(--transition-base);
+}
+
+.AgentsStatusPage-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.AgentsStatusPage-cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.AgentsStatusPage-cardHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.AgentsStatusPage-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-accent) 0%, #5ac8fa 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+}
+
+.AgentsStatusPage-agentInfo {
+  flex: 1;
+}
+
+.AgentsStatusPage-agentName {
+  color: var(--color-text-primary);
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.AgentsStatusPage-agentId {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.AgentsStatusPage-statusBadge {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.AgentsStatusPage-statusBadge.active {
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+}
+
+.AgentsStatusPage-statusBadge.inactive {
+  background: var(--color-error-subtle);
+  color: var(--color-error);
+}
+
+.AgentsStatusPage-statusBadge.detected {
+  background: var(--color-warning-subtle);
+  color: var(--color-warning);
+}
+
+.AgentsStatusPage-statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.AgentsStatusPage-statusDot.active {
+  background: var(--color-success);
+}
+
+.AgentsStatusPage-statusDot.inactive {
+  background: var(--color-error);
+}
+
+.AgentsStatusPage-statusDot.detected {
+  background: var(--color-warning);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.AgentsStatusPage-cardBody {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) 0;
+  margin-bottom: var(--spacing-md);
+}
+
+.AgentsStatusPage-infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.AgentsStatusPage-infoLabel {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.AgentsStatusPage-infoValue {
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.AgentsStatusPage-infoValueMono {
+  font-family: monospace;
+}
+
+.AgentsStatusPage-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.AgentsStatusPage-button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.AgentsStatusPage-button-primary {
+  background: var(--color-accent);
+  color: white;
+}
+
+.AgentsStatusPage-button-primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.AgentsStatusPage-button-secondary {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default);
+}
+
+.AgentsStatusPage-button-secondary:hover {
+  background: var(--color-bg-hover);
+}
+
+/* 空状态 */
+.AgentsStatusPage-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-2xl);
+  text-align: center;
+}
+
+.AgentsStatusPage-emptyIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.AgentsStatusPage-emptyIcon svg {
+  color: var(--color-text-tertiary);
+}
+
+.AgentsStatusPage-emptyTitle {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  margin-bottom: var(--spacing-xs);
+}
+
+.AgentsStatusPage-emptyDescription {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+/* 详情区域 */
+.AgentsStatusPage-details {
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.AgentsStatusPage-detailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) 0;
+}
+
+.AgentsStatusPage-detailLabel {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.AgentsStatusPage-detailValue {
+  color: var(--color-text-primary);
+  font-size: 14px;
+}

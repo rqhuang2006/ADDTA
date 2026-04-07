@@ -1,88 +1,96 @@
 .dashboardPage {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 22px;
 }
 
-.header {
+.heroSection {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 14px;
-  flex-wrap: wrap;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at top left, rgba(34, 197, 94, 0.12), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.14), transparent 22%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(246, 250, 248, 0.96));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.07);
+}
+
+.heroCopy {
+  max-width: 720px;
 }
 
 .kicker {
   display: inline-flex;
-  padding: 4px 10px;
+  padding: 7px 12px;
   border-radius: 999px;
-  background: rgba(0, 122, 255, 0.08);
+  background: rgba(15, 118, 110, 0.1);
   color: var(--color-accent);
-  font-size: 11px;
-  font-weight: 700;
-  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .pageTitle {
-  margin: 0;
-  font-size: 30px;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  margin: 14px 0 0;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
   color: var(--color-text-primary);
 }
 
 .pageSubtitle {
-  margin: 6px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
+  margin: 12px 0 0;
+  max-width: 560px;
+  font-size: 14px;
+  line-height: 1.7;
   color: var(--color-text-secondary);
 }
 
 .headerRight {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .onlineTag {
   display: inline-flex;
-  padding: 6px 12px;
+  padding: 9px 14px;
   border-radius: 999px;
-  background: rgba(52, 199, 89, 0.12);
-  color: var(--color-success);
+  background: rgba(22, 163, 74, 0.12);
+  color: #166534;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .refreshBtn {
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--color-border-default);
-  background: #fff;
-  color: var(--color-text-primary);
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #0f766e, #134e4a);
+  color: #ffffff;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .refreshBtn:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.16);
 }
 
 .section {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.sectionTitle {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--color-text-primary);
+  gap: 12px;
 }
 
 .sectionHeadRow {
@@ -93,30 +101,36 @@
   flex-wrap: wrap;
 }
 
-.sectionHint {
-  font-size: 11px;
-  color: var(--color-text-tertiary);
-  font-weight: 600;
+.sectionTitle {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: -0.03em;
 }
 
-/* 核心系统组件 */
+.sectionHint {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  font-weight: 700;
+}
+
 .statusGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 14px;
 }
 
 .statusCard {
-  background: #fff;
-  border-radius: 16px;
+  padding: 18px;
+  border-radius: 24px;
+  background: var(--color-surface-strong);
   border: 1px solid var(--color-border-default);
   box-shadow: var(--shadow-card);
-  padding: 14px;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .statusCard:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -125,27 +139,27 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .statusTitle {
   font-size: 13px;
   color: var(--color-text-secondary);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .statusBadge {
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--color-success);
-  background: rgba(52, 199, 89, 0.10);
-  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #166534;
+  background: rgba(22, 163, 74, 0.08);
+  padding: 6px 10px;
   border-radius: 999px;
   white-space: nowrap;
 }
 
 .statusValue {
-  font-size: 22px;
+  font-size: 24px;
   line-height: 1.1;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -154,26 +168,25 @@
 
 .statusMeta {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-top: 10px;
+  margin-top: 14px;
 }
 
 .metaTag {
   display: inline-flex;
-  padding: 5px 8px;
+  padding: 6px 10px;
   border-radius: 999px;
-  background: var(--color-bg-secondary);
+  background: rgba(15, 23, 42, 0.04);
   color: var(--color-text-secondary);
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
 }
 
-/* 工作台主区 */
 .workbenchGrid {
   display: grid;
-  grid-template-columns: 1.24fr 0.86fr;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1.28fr) minmax(320px, 0.84fr);
+  gap: 16px;
   align-items: start;
 }
 
@@ -181,30 +194,30 @@
 .workbenchSide {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
-/* 风险中枢 */
 .riskCenterCard {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-  border-radius: 18px;
-  border: 1px solid rgba(0, 122, 255, 0.10);
-  box-shadow: 0 10px 22px rgba(0, 122, 255, 0.06);
-  padding: 14px;
+  background:
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 28%),
+    linear-gradient(145deg, rgba(10, 18, 35, 0.98), rgba(16, 24, 39, 0.92));
+  border-radius: 32px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 22px 52px rgba(15, 23, 42, 0.16);
+  padding: 22px;
 }
 
 .riskCenterCard::before {
   content: '';
   position: absolute;
-  top: -60px;
-  right: -40px;
-  width: 160px;
-  height: 160px;
+  inset: auto -40px -60px auto;
+  width: 220px;
+  height: 220px;
   border-radius: 999px;
-  background: rgba(0, 122, 255, 0.08);
-  filter: blur(40px);
+  background: rgba(15, 118, 110, 0.18);
+  filter: blur(50px);
   pointer-events: none;
 }
 
@@ -214,141 +227,178 @@
   justify-content: space-between;
   gap: 10px;
   align-items: flex-start;
-  margin-bottom: 10px;
+  margin-bottom: 18px;
   flex-wrap: wrap;
 }
 
 .riskCenterKicker {
   display: inline-flex;
-  padding: 4px 8px;
+  padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(0, 122, 255, 0.10);
-  color: var(--color-accent);
-  font-size: 10px;
-  font-weight: 700;
-  margin-bottom: 8px;
+  background: rgba(148, 163, 184, 0.14);
+  color: rgba(226, 232, 240, 0.86);
+  font-size: 11px;
+  font-weight: 800;
 }
 
 .riskCenterTitle {
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--color-text-primary);
+  margin: 12px 0 0;
+  font-size: 24px;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #f8fafc;
 }
 
 .riskCenterDesc {
-  margin: 6px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
+  margin: 12px 0 0;
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(226, 232, 240, 0.72);
 }
 
 .riskCenterStatus {
   display: inline-flex;
-  padding: 6px 10px;
+  padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(52, 199, 89, 0.10);
-  color: var(--color-success);
-  font-size: 10px;
-  font-weight: 700;
+  background: rgba(22, 163, 74, 0.16);
+  color: #86efac;
+  font-size: 11px;
+  font-weight: 800;
 }
 
 .riskCenterBody {
   display: grid;
-  grid-template-columns: 0.88fr 1fr;
-  gap: 10px;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1fr);
+  gap: 14px;
 }
 
 .riskCenterLeft,
 .riskCenterRight {
-  background: rgba(255, 255, 255, 0.76);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  border-radius: 14px;
-  padding: 10px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 22px;
+  padding: 18px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .riskRadarWrap {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 180px;
+  min-height: 220px;
 }
 
 .riskRadar {
   width: 100%;
-  max-width: 220px;
+  max-width: 240px;
   height: auto;
 }
 
 .riskHeroStat {
-  margin-bottom: 10px;
+  margin-bottom: 16px;
 }
 
 .riskHeroLabel {
-  font-size: 11px;
-  color: var(--color-text-secondary);
-  margin-bottom: 6px;
+  font-size: 12px;
+  color: rgba(226, 232, 240, 0.68);
+  margin-bottom: 8px;
 }
 
 .riskHeroRow {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .riskHeroValue {
-  font-size: 24px;
+  font-size: 32px;
   line-height: 1;
   font-weight: 800;
-  letter-spacing: -0.04em;
-  color: var(--color-error);
+  letter-spacing: -0.05em;
 }
 
 .riskHeroBadge {
   display: inline-flex;
-  padding: 6px 9px;
+  padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(255, 59, 48, 0.10);
-  color: var(--color-error);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.greenHeroValue {
+  color: #86efac;
+}
+
+.yellowHeroValue {
+  color: #fcd34d;
+}
+
+.redHeroValue {
+  color: #fca5a5;
+}
+
+.neutralHeroValue {
+  color: #e2e8f0;
+}
+
+.greenHeroBadge {
+  background: rgba(22, 163, 74, 0.16);
+  color: #bbf7d0;
+}
+
+.yellowHeroBadge {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+}
+
+.redHeroBadge {
+  background: rgba(220, 38, 38, 0.14);
+  color: #fecaca;
+}
+
+.neutralHeroBadge {
+  background: rgba(148, 163, 184, 0.14);
+  color: #e2e8f0;
 }
 
 .riskMiniGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 
 .riskMiniCard {
-  background: #fff;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 12px;
-  padding: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 18px;
+  padding: 14px;
 }
 
 .riskMiniLabel {
-  font-size: 10px;
-  color: var(--color-text-tertiary);
-  margin-bottom: 5px;
+  font-size: 11px;
+  color: rgba(226, 232, 240, 0.64);
+  margin-bottom: 8px;
 }
 
 .riskMiniValue {
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.1;
   font-weight: 800;
-  color: var(--color-text-primary);
+  color: #f8fafc;
 }
 
-/* 右侧面板 */
 .sidePanelCard {
-  background: #fff;
-  border-radius: 16px;
+  padding: 18px;
+  border-radius: 24px;
+  background: var(--color-surface-strong);
   border: 1px solid var(--color-border-default);
   box-shadow: var(--shadow-card);
-  padding: 12px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .sidePanelHeader {
@@ -356,19 +406,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .sidePanelTitle {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 800;
   color: var(--color-text-primary);
 }
 
 .sidePanelExtra {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--color-text-tertiary);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .activityCardCompact {
@@ -377,10 +427,11 @@
 }
 
 .activityItem {
-  display: flex;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
   align-items: flex-start;
-  padding: 8px 0;
+  padding: 12px 0;
 }
 
 .activityItem + .activityItem {
@@ -388,51 +439,57 @@
 }
 
 .activityDot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 999px;
   margin-top: 7px;
-  flex-shrink: 0;
 }
 
 .success {
   background: var(--color-success);
-  box-shadow: 0 0 8px rgba(52, 199, 89, 0.35);
+  box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.12);
 }
 
 .warning {
   background: var(--color-warning);
-  box-shadow: 0 0 8px rgba(255, 149, 0, 0.35);
+  box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.12);
 }
 
 .info {
-  background: var(--color-accent);
-  box-shadow: 0 0 8px rgba(0, 122, 255, 0.28);
+  background: var(--color-info);
+  box-shadow: 0 0 0 6px rgba(3, 105, 161, 0.12);
 }
 
 .activityText {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .activityTitle {
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--color-text-primary);
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.activityDetail {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
 }
 
 .activityTime {
   font-size: 11px;
   color: var(--color-text-tertiary);
+  white-space: nowrap;
 }
 
 .trendWrap {
-  border-radius: 12px;
-  background: linear-gradient(180deg, #f8fbff, #ffffff);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f6fbfa, #ffffff);
   border: 1px solid var(--color-border-subtle);
-  padding: 10px;
+  padding: 14px;
 }
 
 .smallTrendSvg {
@@ -444,70 +501,70 @@
 .responseList {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .responseItem {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-radius: 12px;
-  background: var(--color-bg-secondary);
-  padding: 10px 12px;
-  font-size: 12px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.035);
+  padding: 12px 14px;
+  font-size: 13px;
   color: var(--color-text-secondary);
 }
 
 .responseItem strong {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--color-text-primary);
 }
 
-/* 指标 */
 .metricGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: 14px;
 }
 
 .metricCard {
-  background: #fff;
-  border-radius: 14px;
+  background: var(--color-surface-strong);
+  border-radius: 24px;
   border: 1px solid var(--color-border-default);
-  padding: 12px 14px;
+  padding: 18px;
   box-shadow: var(--shadow-card);
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .metricCard:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-card-hover);
 }
 
 .metricLabel {
   font-size: 12px;
   color: var(--color-text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  font-weight: 700;
 }
 
 .metricRow {
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: 8px;
 }
 
 .metricValue {
-  font-size: 24px;
+  font-size: 26px;
   line-height: 1;
   font-weight: 800;
   color: var(--color-text-primary);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
 }
 
 .metricChange {
-  font-size: 11px;
-  font-weight: 700;
-  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 4px;
 }
 
 .positive {
@@ -518,33 +575,63 @@
   color: var(--color-error);
 }
 
-@media (max-width: 1200px) {
-  .statusGrid {
-    grid-template-columns: 1fr;
+@media (max-width: 1280px) {
+  .statusGrid,
+  .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .workbenchGrid {
     grid-template-columns: 1fr;
   }
-
-  .metricGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
-@media (max-width: 720px) {
-  .pageTitle {
-    font-size: 26px;
+@media (max-width: 800px) {
+  .heroSection {
+    padding: 20px;
+    border-radius: 24px;
   }
 
+  .pageTitle {
+    font-size: 30px;
+  }
+
+  .statusGrid,
   .metricGrid,
   .riskMiniGrid,
   .riskCenterBody {
     grid-template-columns: 1fr;
   }
 
-  .statusValue,
-  .metricValue {
+  .activityItem {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .activityTime {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .dashboardPage {
+    gap: 18px;
+  }
+
+  .statusGrid,
+  .metricGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .headerRight {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .riskCenterTitle {
     font-size: 22px;
+  }
+
+  .riskHeroValue {
+    font-size: 28px;
   }
 }

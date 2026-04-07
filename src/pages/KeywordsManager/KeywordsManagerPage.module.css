@@ -25,27 +25,28 @@
 
 .title {
   margin: 0;
-  font-size: 30px;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-size: 34px;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  font-weight: 800;
   color: var(--color-text-primary);
 }
 
 .subtitle {
   margin: 6px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.7;
   color: var(--color-text-secondary);
 }
 
 .primaryButton {
-  padding: 8px 12px;
-  border-radius: 10px;
+  padding: 9px 14px;
+  border-radius: 12px;
   border: none;
   background: var(--color-accent);
   color: #fff;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
 }
 
@@ -102,9 +103,9 @@
 .mainCard {
   background: #fff;
   border: 1px solid var(--color-border-default);
-  border-radius: 16px;
+  border-radius: 20px;
   box-shadow: var(--shadow-card);
-  padding: 12px;
+  padding: 14px;
 }
 
 .toolsRow {
@@ -206,12 +207,15 @@
 }
 
 .iconButton {
-  width: 30px;
+  min-width: 48px;
   height: 30px;
   border-radius: 8px;
   border: 1px solid var(--color-border-default);
   background: #fff;
   cursor: pointer;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 @media (max-width: 900px) {

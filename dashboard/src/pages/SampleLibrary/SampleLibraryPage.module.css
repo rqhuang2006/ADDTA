@@ -1,0 +1,358 @@
+.SampleLibraryPage {
+  padding: var(--spacing-lg);
+}
+
+.SampleLibraryPage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-xl);
+}
+
+.SampleLibraryPage-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.SampleLibraryPage-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+/* 操作栏 */
+.SampleLibraryPage-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.SampleLibraryPage-button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.SampleLibraryPage-button.primary {
+  background: var(--color-accent);
+  color: var(--color-text-primary);
+}
+
+.SampleLibraryPage-button.primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.SampleLibraryPage-button.secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.SampleLibraryPage-button.secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 筛选栏 */
+.SampleLibraryPage-filter {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.SampleLibraryPage-search {
+  flex: 1;
+  position: relative;
+}
+
+.SampleLibraryPage-searchInput {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  padding-left: 40px;
+  background: var(--color-bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.SampleLibraryPage-searchInput:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.SampleLibraryPage-searchIcon {
+  position: absolute;
+  left: var(--spacing-sm);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-tertiary);
+}
+
+.SampleLibraryPage-filterSelect {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 样本列表 */
+.SampleLibraryPage-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.SampleLibraryPage-item {
+  background: var(--color-bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  transition: all var(--transition-base);
+}
+
+.SampleLibraryPage-item:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: var(--color-bg-tertiary);
+}
+
+.SampleLibraryPage-itemIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: rgba(124, 58, 237, 0.1);
+  color: var(--color-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.SampleLibraryPage-itemContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.SampleLibraryPage-itemHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-xs);
+}
+
+.SampleLibraryPage-itemTitle {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.SampleLibraryPage-itemMeta {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.SampleLibraryPage-itemType {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.SampleLibraryPage-itemType.prompt {
+  background: rgba(124, 58, 237, 0.2);
+  color: var(--color-purple);
+}
+
+.SampleLibraryPage-itemType.jailbreak {
+  background: rgba(255, 69, 58, 0.2);
+  color: var(--color-red);
+}
+
+.SampleLibraryPage-itemType.injection {
+  background: rgba(255, 159, 10, 0.2);
+  color: var(--color-warning);
+}
+
+.SampleLibraryPage-itemDescription {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: var(--spacing-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.SampleLibraryPage-itemFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.SampleLibraryPage-itemStats {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.SampleLibraryPage-itemStat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+
+.SampleLibraryPage-itemActions {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.SampleLibraryPage-iconButton {
+  padding: var(--spacing-xs);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  transition: all var(--transition-base);
+}
+
+.SampleLibraryPage-iconButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text-primary);
+}
+
+.SampleLibraryPage-iconButton.danger:hover {
+  background: rgba(255, 69, 58, 0.1);
+  color: var(--color-error);
+}
+
+/* 空状态 */
+.SampleLibraryPage-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-2xl);
+  text-align: center;
+}
+
+.SampleLibraryPage-emptyIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.SampleLibraryPage-emptyIcon svg {
+  color: var(--color-text-tertiary);
+}
+
+.SampleLibraryPage-emptyTitle {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  margin-bottom: var(--spacing-xs);
+}
+
+.SampleLibraryPage-emptyDescription {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+/* 模态框 */
+.SampleLibraryPage-modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.SampleLibraryPage-modalContent {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 512px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.SampleLibraryPage-modalHeader {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.SampleLibraryPage-modalTitle {
+  color: var(--color-text-primary);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.SampleLibraryPage-modalBody {
+  padding: var(--spacing-lg);
+}
+
+.SampleLibraryPage-formGroup {
+  margin-bottom: var(--spacing-md);
+}
+
+.SampleLibraryPage-formLabel {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  margin-bottom: var(--spacing-xs);
+}
+
+.SampleLibraryPage-formInput,
+.SampleLibraryPage-formSelect,
+.SampleLibraryPage-formTextarea {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.SampleLibraryPage-formInput:focus,
+.SampleLibraryPage-formSelect:focus,
+.SampleLibraryPage-formTextarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.SampleLibraryPage-formTextarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.SampleLibraryPage-modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}

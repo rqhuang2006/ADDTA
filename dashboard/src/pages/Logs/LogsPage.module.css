@@ -1,0 +1,422 @@
+.LogsPage {
+  padding: var(--spacing-lg);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.LogsPage-header {
+  margin-bottom: var(--spacing-md);
+}
+
+.LogsPage-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.LogsPage-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.LogsPage-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 日志类型选择器 */
+.LogsPage-typeSelector {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+  background: var(--color-bg-tertiary);
+  padding: 4px;
+  border-radius: var(--radius-md);
+}
+
+.LogsPage-typeButton {
+  position: relative;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  transition: all var(--transition-base);
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.LogsPage-typeButton:hover {
+  color: var(--color-text-primary);
+}
+
+.LogsPage-typeButton-active {
+  color: var(--color-accent);
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.LogsPage-typeButton span {
+  position: relative;
+  z-index: 1;
+}
+
+.LogsPage-typeButton svg {
+  position: relative;
+  z-index: 1;
+  color: currentColor;
+}
+
+/* 日志容器 */
+.LogsPage-container {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.LogsPage-error {
+  padding: var(--spacing-md);
+}
+
+.LogsPage-errorCard {
+  background: var(--color-error-subtle);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  text-align: center;
+}
+
+.LogsPage-errorMessage {
+  color: var(--color-error);
+  margin-bottom: var(--spacing-sm);
+}
+
+.LogsPage-retryButton {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-error);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition-base);
+}
+
+.LogsPage-retryButton:hover {
+  background: #e53530;
+}
+
+/* 日志条目 */
+.LogsPage-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid var(--color-border-subtle);
+  cursor: pointer;
+  transition: background var(--transition-base);
+}
+
+.LogsPage-entry:hover {
+  background: var(--color-bg-hover);
+}
+
+.LogsPage-entry:last-child {
+  border-bottom: none;
+}
+
+.LogsPage-entryTime {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-family: monospace;
+  width: 64px;
+  flex-shrink: 0;
+}
+
+.LogsPage-entryDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.LogsPage-entryDot.green {
+  background: var(--color-success);
+}
+
+.LogsPage-entryDot.yellow {
+  background: var(--color-warning);
+}
+
+.LogsPage-entryDot.red {
+  background: var(--color-error);
+}
+
+.LogsPage-entryDot.unknown {
+  background: var(--color-text-tertiary);
+}
+
+.LogsPage-entrySummary {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex: 1;
+  overflow: hidden;
+}
+
+.LogsPage-entryItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.LogsPage-entryItemLabel {
+  color: var(--color-text-tertiary);
+}
+
+.LogsPage-entryItemValue {
+  color: var(--color-text-secondary);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.LogsPage-entryItemValue.green {
+  color: var(--color-success);
+}
+
+.LogsPage-entryItemValue.yellow {
+  color: var(--color-warning);
+}
+
+.LogsPage-entryItemValue.red {
+  color: var(--color-error);
+}
+
+.LogsPage-entryExpand {
+  color: var(--color-text-tertiary);
+  transition: color var(--transition-base);
+}
+
+.LogsPage-entry:hover .LogsPage-entryExpand {
+  color: var(--color-text-secondary);
+}
+
+/* 空状态 */
+.LogsPage-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-2xl);
+  text-align: center;
+}
+
+.LogsPage-emptyIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.LogsPage-emptyIcon svg {
+  color: var(--color-text-tertiary);
+}
+
+.LogsPage-emptyTitle {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  margin-bottom: var(--spacing-xs);
+}
+
+.LogsPage-emptyDescription {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  max-width: 400px;
+}
+
+/* 加载状态 */
+.LogsPage-loading {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-md);
+}
+
+.LogsPage-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-border-subtle);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.LogsPage-endMessage {
+  padding: var(--spacing-md);
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 日志详情模态框 */
+.LogsPage-modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  animation: modalFadeIn var(--transition-base) ease-out;
+}
+
+.LogsPage-modalContent {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 768px;
+  max-height: 80vh;
+  overflow: hidden;
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-xl);
+  animation: modalScaleIn var(--transition-spring) ease-out;
+}
+
+.LogsPage-modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.LogsPage-modalTitle {
+  color: var(--color-text-primary);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.LogsPage-modalTimestamp {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.LogsPage-modalClose {
+  padding: var(--spacing-xs);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-base);
+}
+
+.LogsPage-modalClose:hover {
+  background: var(--color-bg-hover);
+}
+
+.LogsPage-modalClose svg {
+  color: var(--color-text-secondary);
+}
+
+.LogsPage-modalBody {
+  padding: var(--spacing-lg);
+  overflow-y: auto;
+  max-height: 60vh;
+}
+
+.LogsPage-modalJson {
+  font-family: monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.LogsPage-modalJsonKey {
+  color: var(--color-text-tertiary);
+}
+
+.LogsPage-modalJsonKey-highlight {
+  color: var(--color-success);
+}
+
+.LogsPage-modalJsonString {
+  color: var(--color-text-secondary);
+}
+
+.LogsPage-modalJsonNumber {
+  color: #9333ea;
+}
+
+.LogsPage-modalJsonBoolean {
+  color: var(--color-success);
+}
+
+.LogsPage-modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.LogsPage-modalButton {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  border: 1px solid var(--color-border-default);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.LogsPage-modalButton:hover {
+  background: var(--color-bg-hover);
+}
+
+.LogsPage-modalButton-primary {
+  background: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent);
+}
+
+.LogsPage-modalButton-primary:hover {
+  background: var(--color-accent-hover);
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
